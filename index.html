@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Dr. Huda</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Decorative Effects -->
+  <canvas id="fireworks"></canvas>
+  <div id="balloonContainer"></div>
+  <div id="fairyContainer"></div>
+
+  <!-- Audio -->
+  <audio id="bgm" src="song.mp3" preload="auto"></audio>
+  <audio id="bgm2" src="song2.mp3" preload="auto"></audio>
+
+  <!-- Countdown Screen -->
+  <div id="countdownScreen" class="screen">
+    <div class="countwrap">
+      <div id="countText">3</div>
+      <div class="sub">Your surprise starts in</div>
+    </div>
+  </div>
+
+  <!-- Welcome Screen -->
+  <div id="welcomeScreen" class="screen hidden">
+    <div class="welcomeBox">
+      <h1>🎂 Happy Birthday <span class="name">Dr. Huda</span> 🎀</h1>
+      <p class="line">You’re not just my sister — you’re my favorite person, my biggest comfort, and my forever piece of home.💖  </p>
+      <button id="startBtn" class="btn">Click Now →</button>
+    </div>
+  </div>
+
+  <!-- Message Screen -->
+  <div id="messageScreen" class="screen hidden">
+    <div class="messageBox">
+      <h1>🎉 Happy Birthday Dr. Huda My Cute Sister 💕</h1>
+      <p class="msgText">You’re not just my sister, you’re the heartbeat of my world — behind every smile of mine, there’s you. Having you in my life is the most beautiful blessing I could ever ask for 💖</p>
+      <button id="nextBtn" class="btn">Click Now →</button>
+    </div>
+  </div>
+
+  <!-- Slideshow Screen -->
+  <div id="slideshowScreen" class="screen hidden">
+    <div class="slideshowBox">
+      <img id="slideImage" src="huda1.jpg" alt="Birthday Pic" class="fade" />
+      <p id="slideCaption" class="caption">Happy moments with you 💖</p>
+    </div>
+  </div>
+
+  <!-- Final Paragraph Screen -->
+  <div id="finalScreen" class="screen hidden">
+    <div class="finalBox">
+      <h1>💖 Happy Birthday Once Again, Dr. Huda 💖</h1>
+      <p class="finalMsg">
+        Every heartbeat of mine holds gratitude for you.<br>
+        You are the light that brightens my world and the reason my life feels complete.<br>
+        May your journey ahead be filled with endless smiles, laughter, and love. 🎂💫
+      </p>
+      <button id="endBtn" class="btn">Click Now →</button>
+    </div>
+  </div>
+
+  <!-- Cake Screen -->
+  <div id="cakeScreen" class="screen hidden">
+    <div class="cakeBox">
+      <img src="cake.png" alt="Birthday Cake" class="cakeImage" />
+      <h2 class="cakeMsg">🎂 Happy Birthday Dr. Huda 🎉</h2>
+    </div>
+  </div>
+
+  <!-- Songs -->
+  <script>
+    const bgm1 = document.getElementById("bgm");
+    const bgm2 = document.getElementById("bgm2");
+
+    bgm1.volume = 1.0;
+    bgm2.volume = 0.0;
+
+    bgm1.addEventListener("ended", () => {
+      bgm2.currentTime = 0;
+      bgm2.play();
+
+      let fadeIn = setInterval(() => {
+        if (bgm2.volume < 1.0) {
+          bgm2.volume += 0.05;
+        } else {
+          clearInterval(fadeIn);
+        }
+      }, 200);
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
